@@ -1,0 +1,1 @@
+# Bug repro for https://github.com/podman-container-tools/buildah/issues/7264
