@@ -13,6 +13,7 @@ jobs:
         rootless-uid:
           - ""
           - "1000"
+          - "1001"
     steps:
       - uses: actions/checkout@v7
       - run: wget https://raw.githubusercontent.com/containers/common/main/pkg/seccomp/seccomp.json
