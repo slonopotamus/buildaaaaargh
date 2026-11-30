@@ -6,6 +6,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        storage-driver:
+          - ""
+          - "--storage-driver vfs"
+        isolation:
+          - ""
+          - "--isolation=chroot"
         buildah-version:
           - v1.33.2
           - v1.43.4
@@ -17,4 +23,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: wget https://raw.githubusercontent.com/containers/common/main/pkg/seccomp/seccomp.json
-      - run: docker run --rm --security-opt seccomp=seccomp.json -v "$(pwd):/src" -e "_CONTAINERS_ROOTLESS_UID=${{ matrix.rootless-uid }}" quay.io/buildah/stable:${{ matrix.buildah-version }} buildah build --storage-driver vfs --isolation chroot -- /src
+      - run: docker run --rm --security-opt seccomp=seccomp.json -v "$(pwd):/src" -e "_CONTAINERS_ROOTLESS_UID=${{ matrix.rootless-uid }}" quay.io/buildah/stable:${{ matrix.buildah-version }} buildah build ${{ matrix.storage-driver }} ${{ matrix.isolation }} -- /src
