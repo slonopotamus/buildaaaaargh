@@ -7,9 +7,9 @@ jobs:
       fail-fast: false
       matrix:
         buildah-version:
-          - 1.28.0
-          - 1.43.4
-          - 1.46.1
+          - v1.28.0
+          - v1.43.4
+          - v1.46.1
     steps:
       - uses: actions/checkout@v7
       - run: wget https://raw.githubusercontent.com/containers/common/main/pkg/seccomp/seccomp.json
