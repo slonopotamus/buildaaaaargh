@@ -3,8 +3,14 @@ on: [ push, pull_request ]
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        buildah-version:
+          - 1.28.0
+          - 1.43.4
+          - 1.46.1
     steps:
       - uses: actions/checkout@v7
       - run: |
           wget https://raw.githubusercontent.com/containers/common/main/pkg/seccomp/seccomp.json
-          docker run --rm --security-opt seccomp=seccomp.json -v "$(pwd):/src" quay.io/buildah/stable:v1.46.1 buildah build --storage-driver vfs --isolation chroot -- /src
+          docker run --rm --security-opt seccomp=seccomp.json -v "$(pwd):/src" quay.io/buildah/stable:${{ matrix.buildah-version }} buildah build --storage-driver vfs --isolation chroot -- /src
