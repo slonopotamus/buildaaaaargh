@@ -10,7 +10,10 @@ jobs:
           - v1.28.0
           - v1.43.4
           - v1.46.1
+        rootless-uid:
+          - ""
+          - "1000"
     steps:
       - uses: actions/checkout@v7
       - run: wget https://raw.githubusercontent.com/containers/common/main/pkg/seccomp/seccomp.json
-      - run: docker run --rm --security-opt seccomp=seccomp.json -v "$(pwd):/src" quay.io/buildah/stable:${{ matrix.buildah-version }} buildah build --storage-driver vfs --isolation chroot -- /src
+      - run: docker run --rm --security-opt seccomp=seccomp.json -v "$(pwd):/src" -e "_CONTAINERS_ROOTLESS_UID=${{ matrix.rootless-uid }}" quay.io/buildah/stable:${{ matrix.buildah-version }} buildah build --storage-driver vfs --isolation chroot -- /src
