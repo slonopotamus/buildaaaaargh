@@ -4,7 +4,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           wget https://raw.githubusercontent.com/containers/common/main/pkg/seccomp/seccomp.json
           docker run --rm --security-opt seccomp=seccomp.json -v "$(pwd):/src" quay.io/buildah/stable:v1.46.1 buildah build --storage-driver vfs --isolation chroot -- /src
