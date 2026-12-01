@@ -27,4 +27,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: wget https://raw.githubusercontent.com/containers/common/main/pkg/seccomp/seccomp.json
-      - run: docker run --rm --security-opt seccomp=seccomp.json -v "$(pwd):/src" -e "_CONTAINERS_ROOTLESS_UID=${{ matrix.rootless-uid }}" -u "${{ matrix.user }}" quay.io/buildah/stable:${{ matrix.buildah-version }} buildah build ${{ matrix.storage-driver }} ${{ matrix.isolation }} -- /src
+      - run: docker run --rm --security-opt apparmor=unconfined --security-opt seccomp=seccomp.json -v "$(pwd):/src" -e "_CONTAINERS_ROOTLESS_UID=${{ matrix.rootless-uid }}" -u "${{ matrix.user }}" quay.io/buildah/stable:${{ matrix.buildah-version }} buildah build ${{ matrix.storage-driver }} ${{ matrix.isolation }} -- /src
